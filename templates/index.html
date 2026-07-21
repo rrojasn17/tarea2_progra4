@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Grupo #4</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/style.css') }}">
+
+</head>
+
+<body>
+    <main class="contenedor">
+        <h1>Demostración Grupo #4</h1>
+
+        <p>
+            Escriba su nombre para enviarlo desde el frontend
+            hacia el backend.
+        </p>
+
+        <form action="/saludar" method="POST">
+            <label for="nombre">Nombre:</label>
+            <input id="nombre" name="nombre" type="text" placeholder="Ejemplo: Joaquín" required>
+            <button type="submit">
+                Enviar al backend
+            </button>
+        </form>
+
+        {% if mensaje %}
+        <div class="resultado">
+            {{ mensaje }}
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+        {% endif %}
+    </main>
+</body>
+
+</html>
